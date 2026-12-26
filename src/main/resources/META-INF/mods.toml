@@ -1,0 +1,10 @@
+modLoader="lowcodefml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="softsnow"
+version="1.0.0"
+displayName="Soft Snow"
+displayTest="IGNORE_ALL_VERSION"
+description="Soft snow textures"
