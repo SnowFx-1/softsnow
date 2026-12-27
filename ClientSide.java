@@ -215,16 +215,18 @@ public class ClientSide {
             this.globe = globe;
         }
 
-        private int tall() { return globe ? 108 : 184; }
+        private int tall() { return globe ? 114 : 184; }
         private int left() { return (width - WIDTH) / 2; }
         private int top() { return Math.max(2, (height - tall()) / 2); }
 
         @Override
         protected void init() {
             if (globe) {
-                button(8, 56, 131, "Включить зиму", () -> winter, "winter on");
-                button(141, 56, 131, "Выключить зиму", () -> !winter, "winter off");
-                close(8, 82, 264);
+                // вкладка
+                addRenderableWidget(new Flat(left() + 8, top() + 22, 87, "Зима", () -> true, () -> {}));
+                button(8, 62, 131, "Включить зиму", () -> winter, "winter on");
+                button(141, 62, 131, "Выключить зиму", () -> !winter, "winter off");
+                close(8, 88, 264);
                 return;
             }
             button(8, 22, 64, "Утро", () -> false, "time morning");
@@ -270,9 +272,8 @@ public class ClientSide {
             g.renderItem(new ItemStack(SoftSnow.GLOBE.get()), x + 8, y + 3);
             g.drawString(font, globe ? "SoftSnow - Времена года" : "Soft Snow \u00b7 Меню", x + 28, y + 8, 0xFFFFFF);
             if (globe) {
-                header(g, y + 28, Items.SNOW_BLOCK, "Зима");
                 g.drawCenteredString(font, winter ? "Сейчас: зима включена" : "Сейчас: зима выключена",
-                        width / 2, y + 43, winter ? 0x80FF80 : 0xFF8080);
+                        width / 2, y + 49, winter ? 0x80FF80 : 0xFF8080);
             } else {
                 if (minecraft.level != null) {
                     long t = minecraft.level.getDayTime();
