@@ -1,9 +1,27 @@
 modLoader="javafml"
 loaderVersion="[47,)"
 license="MIT"
-
 [[mods]]
-modId="softsnow"
-version="1.0.0"
-displayName="Soft Snow"
-description="Soft Snow: winter mod"
+modId="npcemotedance"
+version="0.1.0"
+displayName="NPC Emote Dance"
+authors="OpenAI"
+description='''Experimental addon for CustomNPCs: imports SPEmotes animations for NPC models.'''
+[[dependencies.npcemotedance]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.npcemotedance]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.npcemotedance]]
+modId="customnpcs"
+mandatory=true
+versionRange="[1.20.1,)"
+ordering="AFTER"
+side="BOTH"
